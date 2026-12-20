@@ -1,6 +1,6 @@
 # k-realtime-dtls
 
-K0550 · 数据报安全层 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0550 · 数据报安全层 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 6347 DTLS 1.2 数据报封装与防重放校验：强制单调 epoch/序号、MTU 限制与 13 字节记录头+认证标签构建。
 
@@ -11,7 +11,7 @@ RFC 6347 DTLS 1.2 数据报封装与防重放校验：强制单调 epoch/序号�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_dtls;`：
 
 ```sh
-k add kense-labs/k-realtime-dtls --version "^0.1.0"
+k add kense-labs/k-realtime-dtls --version "^0.1.1"
 k lock
 k audit
 ```
