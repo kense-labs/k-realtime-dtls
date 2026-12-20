@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_dtls_core;
 import std;
 
 fn valid_content_type(ct: i64) -> bool {

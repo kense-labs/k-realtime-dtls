@@ -1,6 +1,6 @@
 namespace realtime_dtls;
 import std;
-import .internal.core;
+import .internal.realtime_dtls_core;
 
 struct DtlsSession {
     epoch:    i64 = 1,
@@ -35,7 +35,7 @@ fn protect_datagram(
     epoch:        i64,
     payload:      const u8[:],
 ) -> ProtectResult {
-    if !core::valid_content_type(content_type) {
+    if !realtime_dtls_core::valid_content_type(content_type) {
         return ProtectResult { ok: false, rc: 1, .. };
     }
     if epoch != st.epoch {
@@ -46,7 +46,7 @@ fn protect_datagram(
     }
     let seq = st.next_seq;
     st.next_seq += 1;
-    let tag = core::tag64(epoch, seq, payload);
+    let tag = realtime_dtls_core::tag64(epoch, seq, payload);
     // 13-byte DTLS 1.2 record header + payload + 8-byte MAC tag
     return ProtectResult { ok: true, rc: 0, seq: seq, record_bytes: 13 + payload.len + 8, mac_tag: tag };
 }
