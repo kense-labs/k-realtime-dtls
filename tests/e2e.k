@@ -22,5 +22,12 @@ fn main() {
     var s2 = realtime_dtls::new_session(2, 16);
     let r3 = realtime_dtls::protect_datagram(s2, 22, 2, "0123456789abcdef");
     assert(r3.ok && r3.record_bytes == 37);
+    // diagnostic coverage
+    assert(realtime_dtls::dtls_diagnostic(0) == "ok");
+    assert(realtime_dtls::dtls_diagnostic(1) == "invalid_dtls_content_type");
+    assert(realtime_dtls::dtls_diagnostic(2) == "dtls_epoch_mismatch");
+    assert(realtime_dtls::dtls_diagnostic(3) == "datagram_exceeds_mtu");
+    assert(realtime_dtls::dtls_diagnostic(99) == "unknown_dtls_error");
+    assert(realtime_dtls::dtls_diagnostic(-1) == "unknown_dtls_error");
     print("E2E OK");
 }
