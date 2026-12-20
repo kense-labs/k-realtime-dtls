@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 6347 DTLS 1.2 数据报封装与防重放校验：强制单调 epoch/序号、MTU 限制与 13 字节记录头+认证标签构建。",
+  "domain": "DTLS 记录类型、epoch、序号单调性及载荷 MTU 边界组合。",
+  "mutant": [
+    "payload.len > st.max_mtu",
+    "payload.len >= st.max_mtu"
+  ]
+}
