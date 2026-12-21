@@ -16,12 +16,12 @@ struct ProtectResult {
     mac_tag:      u64  = 0,
 }
 
-fn new_session(epoch: i64, max_mtu: i64) -> DtlsSession {
+inline fn new_session(epoch: i64, max_mtu: i64) -> DtlsSession {
     var m = if max_mtu < 16 { 16 } else { max_mtu };
     return DtlsSession { epoch: epoch, next_seq: 0, max_mtu: m };
 }
 
-fn dtls_diagnostic(rc: i64) -> const u8[:] {
+inline fn dtls_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dtls_content_type"; }
     if rc == 2 { return "dtls_epoch_mismatch"; }
@@ -29,7 +29,7 @@ fn dtls_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_dtls_error";
 }
 
-fn protect_datagram(
+inline fn protect_datagram(
     st:           DtlsSession&,
     content_type: i64,
     epoch:        i64,
